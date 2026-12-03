@@ -6,7 +6,7 @@
 /*   By: ayennaci <ayennaci@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:13:32 by ayennaci          #+#    #+#             */
-/*   Updated: 2026/12/02 13:51:50 by ayennaci         ###   ########.fr       */
+/*   Updated: 2026/12/03 10:06:01 by ayennaci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,9 +27,20 @@ typedef enum flags
 	bench
 }flags;
 
-int	is_valid(int argc, char **argv);
-int *fill_stack_a(int size, int argc, char **argv);
+typedef struct parsed
+{
+	int mode;
+	int bench;
+	int *stack_a;
+	int *stack_b;
+}parsed;
+
+int is_flag(int *array_slot, char *arg);
+int	is_valid(int argc, char **argv, int *arr);
+int *give_stack_a(int argc, char **argv, int num_count, int *arr);
 int ckeck_dupl(int *stack, int size);
-int parse_cont_nums(int argc, char **argv);
+int parse_cont_nums(int argc, char **argv, int *arr);
+parsed *parse(int argc, char **argv);
+
 
 #endif

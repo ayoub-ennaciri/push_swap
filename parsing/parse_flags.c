@@ -1,40 +1,20 @@
 #include "../libft/libft.h"
 #include "../push_swap.h"
 
-typedef enum flags
-{
-	simple,
-	medium,
-	complex,
-	adaptive,
-	bench
-} flags;
-
-int is_strat_set(int *array, int flag)
-{
-	int i;
-
-	i = 0;
-	while (i < 3)
-	{
-		if (array[i] && flag != i)
-			return (1);
-		i++;
-	}
-	return (0);
-}
-
-int is_bench_set(int *array, int flag)
-{
-	if (array[bench] && flag(a))
-}
-
-
-int is_flag(int *array, char *arg)
+int is_flag(int *array_slot, char *arg)
 {
 	char *new = ft_strtrim(arg, " \t\n\r\v\f");
 
 	if (ft_strncmp("--simple", new, 10))
-		array[simple] = 1;
+		return (*array_slot = simple);
+	else if (ft_strncmp("--medium", new, 10))
+		return (*array_slot = medium);
+	else if (ft_strncmp("--complex", new, 10))
+		return (*array_slot = complex);
+	else if (ft_strncmp("--adaptive", new, 10))
+		return (*array_slot = adaptive);
+	else if (ft_strncmp("--bench", new, 10))
+		return (*array_slot = bench);
 	free(new);
+	return (-1);
 }

@@ -6,7 +6,7 @@
 /*   By: ayennaci <ayennaci@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:12:52 by ayennaci          #+#    #+#             */
-/*   Updated: 2026/12/03 01:28:19 by ayennaci         ###   ########.fr       */
+/*   Updated: 2026/12/04 11:34:36 by ayennaci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,18 +90,12 @@ int	check3(char *str)
 	return (1);
 }
 
-int	is_valid(int argc, char **argv, int *arr)
+int	is_valid(char *arg)
 {
-	int i;
+	if (!*arg || !check1(arg) || !check2(arg)
+			|| !check3(arg))
+		return (0);
 
-	i = 0;
-	while (i < argc - 1)
-	{
-		if (arr[i] || !*argv[i + 1] || !check1(argv[i + 1]) || !check2(argv[i + 1])
-				|| !check3(argv[i + 1]))
-			return (0);
-		i++;
-	}
 	return (1);
 }
 

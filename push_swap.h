@@ -6,7 +6,7 @@
 /*   By: ayennaci <ayennaci@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:13:32 by ayennaci          #+#    #+#             */
-/*   Updated: 2026/12/04 13:55:10 by ayennaci         ###   ########.fr       */
+/*   Updated: 2026/12/05 12:29:11 by ayennaci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,15 @@ typedef struct parsed
 	int *stack_a;
 	int *stack_b;
 }parsed;
+
+typedef struct stack
+{
+	int	*stack;
+	int	capacity;
+	int	head;
+	int	size;
+}stack;
+
 
 int is_flag(int *array_slot, char *arg);
 int	is_valid(char *arg);

@@ -27,13 +27,6 @@ int parse_cont_nums(int argc, char **argv, int *arr)
 	return (num_count);
 }
 
-//int ft_isspace(char c)
-//{
-//	if ((c >= 9) && (c <= 13 || c == ' '))
-//		return (1);
-//	return (0);
-//}
-
 static int	mft_atoi(const char *arg, int *i)
 {
 	int		num;

@@ -53,8 +53,8 @@ parsed *parse(int argc, char **argv)
 		if (!output->stack_size)
 			return (clear(output, arg_status));
 	output->stack_a = give_stack_a(argc, argv, output->stack_size, arg_status);
-	output->stack_b =  malloc(output->stack_size * sizeof(int));
-	if (!output->stack_a || !output->stack_b || !ckeck_dupl(output->stack_a, output->stack_size))
+	output->stack_b =  alloc_stack(output->stack_size);
+	if (!output->stack_a || !ckeck_dupl(output->stack_a->stack, output->stack_size))
 		return (clear(output, arg_status));
 	if (!output->mode)
 		output->mode = adaptive;

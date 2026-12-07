@@ -50,19 +50,33 @@ static int	mft_atoi(const char *arg, int *i)
 	return (num * s);
 }
 
+stack *alloc_stack(int capacity)
+{
+	stack *stack_a;
+	stack_a = malloc(sizeof(stack));
+	if (!stack_a)
+		return (NULL);
+	stack_a->stack = malloc(capacity * sizeof(int));
+	if (!stack_a->stack)
+		return (NULL);
+	stack_a->head = 0;
+	stack_a->capacity = capacity;
+	return (stack_a);
+}
 
-int *give_stack_a(int argc, char **argv, int num_count, int *arr)
+stack *give_stack_a(int argc, char **argv, int num_count, int *arr)
 {
 	int i;
 	int j;
 	int h;
-	int *stack;
+	stack *stack;
 
 	i = 0;
 	h = 0;
-	stack = malloc(num_count * sizeof(int));
+	stack = alloc_stack(num_count);
 	if (!stack)
 		return (NULL);
+	stack->size = num_count;
 	while (i < argc - 1)
 	{
 		j = 0;
@@ -72,7 +86,7 @@ int *give_stack_a(int argc, char **argv, int num_count, int *arr)
 				j++;
 			if (!argv[i + 1][j])
 				break;
-			stack[h] = mft_atoi(argv[i + 1], &j);
+			stack->stack[h] = mft_atoi(argv[i + 1], &j);
 			h++;
 		}
 		i++;

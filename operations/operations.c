@@ -59,7 +59,7 @@ void rotate(stack *ptr)
 		return ;
 	tmp = ptr->stack[ptr->head];
 	ptr->head = (ptr->head + 1) % ptr->capacity;
-	ptr->stack[(ptr->head + ptr->size) % ptr->capacity] = tmp;
+	ptr->stack[(ptr->head + ptr->size - 1) % ptr->capacity] = tmp;
 }
 
 void ra(stack *a)

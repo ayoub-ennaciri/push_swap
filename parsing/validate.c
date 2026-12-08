@@ -6,7 +6,7 @@
 /*   By: ayennaci <ayennaci@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:12:52 by ayennaci          #+#    #+#             */
-/*   Updated: 2026/12/04 11:34:36 by ayennaci         ###   ########.fr       */
+/*   Updated: 2026/12/08 19:39:37 by ayennaci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,6 @@ int	check2(char *str)
 			prev = str[i - 1];
 		if ((str[i] == '-' || str[i] == '+') && prev && !ft_isspace(prev))
 			return (0);
-		
 		if (i + 1 <= len)
 			next = str[i + 1];
 		if ((str[i] == '-' || str[i] == '+') && !ft_isdigit(next))
@@ -93,23 +92,22 @@ int	check3(char *str)
 int	is_valid(char *arg)
 {
 	if (!*arg || !check1(arg) || !check2(arg)
-			|| !check3(arg))
+		|| !check3(arg))
 		return (0);
-
 	return (1);
 }
 
-int ckeck_dupl(int *stack, int size)
+int	ckeck_dupl(int *stack, int size)
 {
-	int i;
-	int j;
-	int tmp;
+	int	i;
+	int	j;
+	int	tmp;
 
 	i = 0;
 	while (i < size)
 	{
 		j = i + 1;
-		tmp	= stack[i];
+		tmp = stack[i];
 		while (j < size)
 		{
 			if (tmp == stack[j])

@@ -6,7 +6,7 @@
 /*   By: ayennaci <ayennaci@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:28:07 by ayennaci          #+#    #+#             */
-/*   Updated: 2026/12/07 16:21:45 by ayennaci         ###   ########.fr       */
+/*   Updated: 2026/12/09 15:48:35 by ayennaci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,10 +31,10 @@ static parsed	*clear(parsed *ptr)
 
 int main(int argc, char **argv)
 {
+	ft_bench benchmark = {0};
 	parsed *data;
 	data = parse(argc, argv);
 		int b  = 0;
-	
 	if (data)
 	{
 		printf("bench 		: %s\n",data->bench ? "active": "not active");
@@ -50,8 +50,12 @@ int main(int argc, char **argv)
 		printf("\n");
 		
 	}
-
-	algo_simple(data->stack_a, data->stack_b);
+	else
+	{
+		error();
+		return (0);
+	}
+	algo_simple(data, &benchmark);
 	printf("simple_algo\n");
 	int i;
 i = 0;

@@ -6,7 +6,7 @@
 /*   By: ayennaci <ayennaci@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:13:32 by ayennaci          #+#    #+#             */
-/*   Updated: 2026/12/07 10:38:50 by ayennaci         ###   ########.fr       */
+/*   Updated: 2026/12/09 15:46:39 by ayennaci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,12 +20,11 @@
 
 typedef enum flags
 {
-	no_option,
+	bench,
 	adaptive,
 	simple,
 	medium,
 	complex,
-	bench
 }flags;
 
 typedef struct stack
@@ -45,10 +44,23 @@ typedef struct parsed
 	stack *stack_b;
 }parsed;
 
+typedef struct ft_bench
+{
+	int sa;
+	int sb;
+	int ss;
+	int pa;
+	int pb;
+	int ra;
+	int rb;
+	int rr;
+	int rra;
+	int rrb;
+	int rrr;
+}	ft_bench;
 
-
-
-int is_flag(int *array_slot, char *arg);
+void	error(void);
+int		is_flag(int *array_slot, char *arg);
 int	is_valid(char *arg);
 stack *give_stack_a(int argc, char **argv, int num_count, int *arr);
 int ckeck_dupl(int *stack, int size);
@@ -56,18 +68,12 @@ int parse_cont_nums(int argc, char **argv, int *arr);
 parsed *parse(int argc, char **argv);
 stack *alloc_stack(int capacity);
 
-void sa(stack *a);
-void sb(stack *b);
-void ss(stack *a, stack *b);
-void pa(stack *a , stack *b);
-void pb(stack *a , stack *b);
-void ra(stack *a);
-void rb(stack *a);
-void rr(stack *a, stack *b);
-void rra(stack *ptr);
-void rrb(stack *ptr);
-void rrr(stack *a, stack *b);
-float disorder(stack a);
-void algo_simple(stack *a, stack *b);
-
+void	swap(stack *ptr);
+void	rotate(stack *ptr);
+void	reverse_rotate(stack *ptr);
+void	pa(stack *a , stack *b);
+void	pb(stack *a , stack *b);
+float	disorder(stack a);
+void	get_to_top(parsed *data, int a_idx, int b_idx, ft_bench *benchmark);
+void	algo_simple(parsed *data, ft_bench *benchmark);
 #endif

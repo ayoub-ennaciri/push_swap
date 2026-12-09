@@ -1,31 +1,49 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   simple.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ayennaci <ayennaci@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 11:02:04 by ayennaci          #+#    #+#             */
+/*   Updated: 2026/12/09 16:49:11 by ayennaci         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../push_swap.h"
 
-
-void algo_simple(stack *a, stack *b)
+static void	help(parsed *data, ft_bench *benchmark)
 {
-	int i;
-	int j;
-	int min;
+	int	i;
+	int	min;
 
-	j = 0;
-	while (a->size > 2)
+	while (data->stack_a->size > 2)
 	{
 		i = 0;
-		min = (a->head + i) % a->capacity;
-		while (i < a->size)
+		min = (data->stack_a->head + i) % data->stack_a->capacity;
+		while (i < data->stack_a->size)
 		{
-			if (a->stack[(a->head + i) % a->capacity] < a->stack[min])
-				min = (a->head + i) % a->capacity;
+			if (data->stack_a->stack[(data->stack_a->head + i) % data->stack_a->capacity]
+				< data->stack_a->stack[min])
+				min = (data->stack_a->head + i) % data->stack_a->capacity;
 			i++;
 		}
-		while (a->head != min)
-		{
-			ra(a);
-		}
-		pb(a, b);
+		while (data->stack_a->head != min)
+			get_to_top(data, min, -1, benchmark);
+		pb(data->stack_a, data->stack_b);
+		benchmark->pa++;
 	}
-	if (a->size == 2 && a->stack[a->head  % a->capacity]  > a->stack[(a->head + 1) % a->capacity])
-		sa(a);
-	while (b->size)	
-		pa(a, b);
+}
+
+void	algo_simple(parsed *data, ft_bench *benchmark)
+{
+	help (data, benchmark);
+	if (data->stack_a->size == 2 && data->stack_a->stack[data->stack_a->head % data->stack_a->capacity]
+		> data->stack_a->stack[(data->stack_a->head + 1) % data->stack_a->capacity])
+	get_to_top(data, (data->stack_a->head + 1) % data->stack_a->capacity, -1, benchmark);
+	while (data->stack_b->size)
+	{
+		benchmark->pa++;
+		pa(data->stack_a, data->stack_b);
+	}
 }

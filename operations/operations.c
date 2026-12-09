@@ -13,20 +13,26 @@ void	swap(stack *ptr)
 	ptr->stack[next] = tmp;
 }
 
-void sa(stack *a)
+void rotate(stack *ptr)
 {
-	swap(a);
+	int tmp;
+
+	if (ptr->size < 2)
+		return ;
+	tmp = ptr->stack[ptr->head];
+	ptr->head = (ptr->head + 1) % ptr->capacity;
+	ptr->stack[(ptr->head + ptr->size - 1) % ptr->capacity] = tmp;
 }
 
-void sb(stack *b)
+void reverse_rotate(stack *ptr)
 {
-	swap(b);
-}
+	int tmp;
 
-void ss(stack *a, stack *b)
-{
-	sa(a);
-	sb(b);
+	if (ptr->size < 2)
+		return ;
+	tmp = ptr->stack[(ptr->head + ptr->size - 1) % ptr->capacity];
+	ptr->head = (ptr->head - 1 + ptr->capacity) % ptr->capacity;
+	ptr->stack[ptr->head] = tmp;
 }
 
 void pa(stack *a , stack *b)
@@ -51,59 +57,52 @@ void pb(stack *a , stack *b)
 	a->size--;
 }
 
-void rotate(stack *ptr)
-{
-	int tmp;
+//void sa(stack *a)
+//{
+//	swap(a);
+//}
 
-	if (ptr->size < 2)
-		return ;
-	tmp = ptr->stack[ptr->head];
-	ptr->head = (ptr->head + 1) % ptr->capacity;
-	ptr->stack[(ptr->head + ptr->size - 1) % ptr->capacity] = tmp;
-}
+//void sb(stack *b)
+//{
+//	swap(b);
+//}
 
-void ra(stack *a)
-{
-	rotate(a);
-}
+//void ss(stack *a, stack *b)
+//{
+//	sa(a);
+//	sb(b);
+//}
 
-
-void rb(stack *a)
-{
-	rotate(a);
-}
-
-void rr(stack *a, stack *b)
-{
-	ra(a);
-	rb(b);
-}
-
-void reverse_rotate(stack *ptr)
-{
-	int tmp;
-
-	if (ptr->size < 2)
-		return ;
-	tmp = ptr->stack[(ptr->head + ptr->size - 1) % ptr->capacity];
-	ptr->head = (ptr->head - 1 + ptr->capacity) % ptr->capacity;
-	ptr->stack[ptr->head] = tmp;
-}
+//void ra(stack *a)
+//{
+//	rotate(a);
+//}
 
 
-void rra(stack *ptr)
-{
-	reverse_rotate(ptr);
-}
+//void rb(stack *a)
+//{
+//	rotate(a);
+//}
+
+//void rr(stack *a, stack *b)
+//{
+//	ra(a);
+//	rb(b);
+//}
+
+//void rra(stack *ptr)
+//{
+//	reverse_rotate(ptr);
+//}
 
 
-void rrb(stack *ptr)
-{
-	reverse_rotate(ptr);
-}
+//void rrb(stack *ptr)
+//{
+//	reverse_rotate(ptr);
+//}
 
-void rrr(stack *a, stack *b)
-{
-	rra(a);
-	rrb(b);
-}
+//void rrr(stack *a, stack *b)
+//{
+//	rra(a);
+//	rrb(b);
+//}

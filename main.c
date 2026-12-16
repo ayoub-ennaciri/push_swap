@@ -6,7 +6,7 @@
 /*   By: ayennaci <ayennaci@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:28:07 by ayennaci          #+#    #+#             */
-/*   Updated: 2026/12/14 16:45:15 by ayennaci         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:32:56 by ayennaci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 
 
-static parsed	*clear(parsed *ptr)
+static t_parsed	*clear(t_parsed *ptr)
 {
 	if (ptr)
 	{
@@ -27,45 +27,45 @@ static parsed	*clear(parsed *ptr)
 	}
 	return (NULL);
 }
-void algo_medium(parsed *data);
+//void algo_medium(parsed *data);
 
 int main(int argc, char **argv)
+
 {
-	ft_bench benchmark = {0};
-	parsed *data;
+	t_bench benchmark = {0};
+	t_parsed *data;
 	data = parse(argc, argv);
-		int b  = 0;
-	//if (data)
-	//{
-	//	printf("bench 		: %s\n",data->bench ? "active": "not active");
-	//	printf("adaptive	: %s\n",data->mode == adaptive ? "adaptive": "not active");
-	//	printf("simple  	: %s\n",data->mode == simple ? "simple": "not active");
-	//	printf("complex 	: %s\n",data->mode == complex ? "complex": "not active");
-	//	printf("medium  	: %s\n",data->mode == medium ? "medium": "not active");
-	//	while (b < data->stack_a->capacity)
-	//	{
-	//		printf("%d\n", data->stack_a->stack[b]);
-	//		b++;
-	//	}
-	//	printf("\n");
+	if (data)
+	{
+		//printf("bench 		: %s\n",data->bench ? "active": "not active");
+		//printf("adaptive	: %s\n",data->mode == adaptive ? "adaptive": "not active");
+		//printf("simple  	: %s\n",data->mode == simple ? "simple": "not active");
+		//printf("complex 	: %s\n",data->mode == complex ? "complex": "not active");
+		//printf("medium  	: %s\n",data->mode == medium ? "medium": "not active");
+		//while (b < data->stack_a->capacity)
+		//{
+		//	printf("%d\n", data->stack_a->stack[b]);
+		//	b++;
+		//}
+		//printf("\n");
 		
-	//}
-	//else
+	}
+	else
+	{
+		error();
+		return (0);
+	}
+	algo_simple(data, &benchmark);
+	//printf("simple_algo\n");
+	//int i;
+	//i = 0;
+	//while (i < data->stack_a->size)
 	//{
-	//	error();
-	//	return (0);
+	//	printf("%d\n", data->stack_a->stack[
+	//		(data->stack_a->head + i) % data->stack_a->capacity]);
+	//	i++;
 	//}
-	//algo_simple(data, &benchmark);
-	algo_medium(data);
-//	printf("simple_algo\n");
-//	int i;
-//i = 0;
-//while (i < data->stack_a->size)
-//{
-//    printf("%d\n", data->stack_a->stack[
-//        (data->stack_a->head + i) % data->stack_a->capacity]);
-//    i++;
-//}
 	clear(data);
 	return (0);
 }
+

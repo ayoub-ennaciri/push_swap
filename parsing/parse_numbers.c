@@ -6,7 +6,7 @@
 /*   By: ayennaci <ayennaci@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 19:35:47 by ayennaci          #+#    #+#             */
-/*   Updated: 2026/12/08 19:36:34 by ayennaci         ###   ########.fr       */
+/*   Updated: 2026/12/15 21:32:55 by ayennaci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,11 +63,11 @@ static int	mft_atoi(const char *arg, int *i)
 	return (num * s);
 }
 
-stack	*alloc_stack(int capacity)
+t_stack	*alloc_stack(int capacity)
 {
-	stack	*stack_a;
+	t_stack	*stack_a;
 
-	stack_a = malloc(sizeof(stack));
+	stack_a = malloc(sizeof(t_stack));
 	if (!stack_a)
 		return (NULL);
 	stack_a->stack = malloc(capacity * sizeof(int));
@@ -78,9 +78,9 @@ stack	*alloc_stack(int capacity)
 	return (stack_a);
 }
 
-stack	*give_stack_a(int argc, char **argv, int num_count, int *arr)
+t_stack	*give_stack_a(int argc, char **argv, int num_count, int *arr)
 {
-	stack	*stack;
+	t_stack	*stack;
 	int		i;
 	int		j;
 	int		h;

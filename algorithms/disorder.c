@@ -1,6 +1,6 @@
 #include "../push_swap.h"
 
-float disorder(stack a)
+float disorder(t_stack a)
 {
 	float mistakes;
 	float total_pairs;

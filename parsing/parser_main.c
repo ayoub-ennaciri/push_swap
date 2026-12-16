@@ -6,7 +6,7 @@
 /*   By: ayennaci <ayennaci@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 19:18:27 by ayennaci          #+#    #+#             */
-/*   Updated: 2026/12/08 19:31:25 by ayennaci         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:40:54 by ayennaci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include "../push_swap.h"
 #include <stdio.h>
 
-static parsed	*clear(parsed *ptr, int *arr)
+static t_parsed	*clear(t_parsed *ptr, int *arr)
 {
 	free(arr);
 	free(ptr->stack_a);
@@ -37,7 +37,7 @@ int	is_already_set(int *arr, int argc)
 	return (0);
 }
 
-static void	*help(int argc, char **argv, parsed *output, int *arg_status)
+static void	*help(int argc, char **argv, t_parsed *output, int *arg_status)
 {
 	int		i;
 	int		tmp;
@@ -54,14 +54,15 @@ static void	*help(int argc, char **argv, parsed *output, int *arg_status)
 			return (clear(output, arg_status));
 		i++;
 	}
+	return ((void *) 1);
 }
 
-parsed	*parse(int argc, char **argv)
+t_parsed	*parse(int argc, char **argv)
 {
-	parsed	*output;
+	t_parsed	*output;
 	int		*arg_status;
 
-	output = ft_calloc(1, sizeof(parsed));
+	output = ft_calloc(1, sizeof(t_parsed));
 	arg_status = ft_calloc(1, sizeof(int) * (argc - 1));
 	if (!output || !arg_status)
 		return (clear(output, arg_status));

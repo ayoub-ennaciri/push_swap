@@ -1,6 +1,6 @@
 #include "../push_swap.h"
 
-void	swap(stack *ptr)
+void	swap(t_stack *ptr)
 {
 	int next;
 	int tmp;
@@ -13,7 +13,7 @@ void	swap(stack *ptr)
 	ptr->stack[next] = tmp;
 }
 
-void rotate(stack *ptr)
+void rotate(t_stack *ptr)
 {
 	int tmp;
 
@@ -24,7 +24,7 @@ void rotate(stack *ptr)
 	ptr->stack[(ptr->head + ptr->size - 1) % ptr->capacity] = tmp;
 }
 
-void reverse_rotate(stack *ptr)
+void reverse_rotate(t_stack *ptr)
 {
 	int tmp;
 
@@ -35,74 +35,28 @@ void reverse_rotate(stack *ptr)
 	ptr->stack[ptr->head] = tmp;
 }
 
-void pa(stack *a , stack *b)
+void pa(t_parsed *data, t_bench *bench)
 {
-	if (b->size == 0 || a->size >= a->capacity)
+	if (data->stack_b->size == 0 || data->stack_a->size >= data->stack_a->capacity)
 		return ;
-	a->head = (a->head - 1 + a->capacity) % a->capacity;
-	a->stack[a->head] = b->stack[b->head];
-	b->head = (b->head + 1) % b->capacity;
-	a->size++;
-	b->size--;
+	data->stack_a->head = (data->stack_a->head - 1 + data->stack_a->capacity) % data->stack_a->capacity;
+	data->stack_a->stack[data->stack_a->head] = data->stack_b->stack[data->stack_b->head];
+	data->stack_b->head = (data->stack_b->head + 1) % data->stack_b->capacity;
+	data->stack_a->size++;
+	data->stack_b->size--;
+	ft_printf(STDOUT, "pa\n");
+	bench->pa++;
 }
 
-void pb(stack *a , stack *b)
+void pb(t_parsed *data, t_bench *bench)
 {
-	if (a->size == 0 || b->size >= b->capacity)
+	if (data->stack_a->size == 0 || data->stack_b->size >= data->stack_b->capacity)
 		return ;
-	b->head = (b->head - 1 + b->capacity) % b->capacity;
-	b->stack[b->head] = a->stack[a->head];
-	a->head = (a->head + 1) % a->capacity;
-	b->size++;
-	a->size--;
+	data->stack_b->head = (data->stack_b->head - 1 + data->stack_b->capacity) % data->stack_b->capacity;
+	data->stack_b->stack[data->stack_b->head] = data->stack_a->stack[data->stack_a->head];
+	data->stack_a->head = (data->stack_a->head + 1) % data->stack_a->capacity;
+	data->stack_b->size++;
+	data->stack_a->size--;
+	ft_printf(STDOUT, "pb\n");
+	bench->pb++;
 }
-
-//void sa(stack *a)
-//{
-//	swap(a);
-//}
-
-//void sb(stack *b)
-//{
-//	swap(b);
-//}
-
-//void ss(stack *a, stack *b)
-//{
-//	sa(a);
-//	sb(b);
-//}
-
-//void ra(stack *a)
-//{
-//	rotate(a);
-//}
-
-
-//void rb(stack *a)
-//{
-//	rotate(a);
-//}
-
-//void rr(stack *a, stack *b)
-//{
-//	ra(a);
-//	rb(b);
-//}
-
-//void rra(stack *ptr)
-//{
-//	reverse_rotate(ptr);
-//}
-
-
-//void rrb(stack *ptr)
-//{
-//	reverse_rotate(ptr);
-//}
-
-//void rrr(stack *a, stack *b)
-//{
-//	rra(a);
-//	rrb(b);
-//}

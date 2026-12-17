@@ -6,7 +6,7 @@
 /*   By: ayennaci <ayennaci@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:17:28 by ayennaci          #+#    #+#             */
-/*   Updated: 2026/12/16 17:17:34 by ayennaci         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:42:41 by ayennaci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,15 @@ static void	putnbr_fd(int n, int fd)
 	write(fd, &c, 1);
 }
 
+static void put_f_nbr(double nbr, int fd)
+{
+	putnbr_fd((int)nbr, fd);
+	write(fd, ".", 1);
+	nbr -= (int)nbr;
+	putnbr_fd((nbr * 10), fd);
+	putnbr_fd((nbr * 100), fd);
+}
+
 static void	putarg(char type, va_list args, int fd)
 {
 	char	c;
@@ -49,6 +58,8 @@ static void	putarg(char type, va_list args, int fd)
 		putstr_fd(va_arg(args, char *), fd);
 	else if (type == 'd' || type == 'i')
 		putnbr_fd(va_arg(args, int), fd);
+	else if (type == 'f')
+		put_f_nbr(va_arg(args, double), fd);
 	else if (type == 'c')
 	{
 		c = va_arg(args, int);

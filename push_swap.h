@@ -6,7 +6,7 @@
 /*   By: ayennaci <ayennaci@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:13:32 by ayennaci          #+#    #+#             */
-/*   Updated: 2026/12/16 18:37:57 by ayennaci         ###   ########.fr       */
+/*   Updated: 2026/12/16 21:31:58 by ayennaci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,12 +46,14 @@ typedef enum flags
 #include "tools/tools.h"
 
 
-
+void	switcher(t_parsed *data, t_bench *benchmarck);
 void	swap(t_stack *ptr);
 void	rotate(t_stack *ptr);
 void	reverse_rotate(t_stack *ptr);
 void	pa(t_parsed *data, t_bench *bench);
 void	pb(t_parsed *data, t_bench *bench);
-float	disorder(t_stack a);
+float	disorder(t_stack *a);
 void	algo_simple(t_parsed *data, t_bench *benchmark);
+void	algo_medium(t_parsed *data, t_bench *benchmark);
+void	algo_complex(t_parsed *data, t_bench *benchmark);
 #endif

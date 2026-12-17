@@ -8,7 +8,7 @@
 # define STDERR 2
 
 
-
+void	apply_bnech(t_parsed *data, t_bench *bench);
 void	print(char *str, int loop);
 int		ft_max(int a, int b);
 int		ft_min(int a, int b);

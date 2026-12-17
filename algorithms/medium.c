@@ -71,13 +71,13 @@ void algo_medium(t_parsed *data, t_bench *benchmark)
 		i = 0;
 		while (data->stack_a->size  && data->stack_a->size > ft_max(0,data->stack_a->capacity - chunk_size ))
 		{ 
-			i++;
 			if (data->stack_a->stack[add_head_idx(data->stack_a, i)] <= chunk_size)
 			{
 				get_to_top(data, i, sort_chunk(data->stack_a->stack[add_head_idx(data->stack_a, i)], data->stack_b),benchmark);
 				pb(data, benchmark);
 				i = -1;
 			}
+			i++;
 		}
 		
 		chunk_size += chunk_size;
@@ -87,5 +87,4 @@ void algo_medium(t_parsed *data, t_bench *benchmark)
 			get_to_top(data, 0, find_max(data->stack_b),benchmark);
 			pa(data, benchmark);
 		}
-		
 }

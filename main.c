@@ -6,7 +6,7 @@
 /*   By: ayennaci <ayennaci@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:28:07 by ayennaci          #+#    #+#             */
-/*   Updated: 2026/12/16 22:45:52 by ayennaci         ###   ########.fr       */
+/*   Updated: 2026/12/17 21:48:40 by ayennaci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,15 @@ static t_parsed	*clear(t_parsed *ptr)
 	if (ptr)
 	{
 		if (ptr->stack_a)
+		{
+			free(ptr->stack_a->stack);
 			free(ptr->stack_a);
+		}
 		if (ptr->stack_b)
+		{
+			free(ptr->stack_b->stack);
 			free(ptr->stack_b);
+		}
 		free(ptr);
 	}
 	return (NULL);

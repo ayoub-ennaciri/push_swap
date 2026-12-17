@@ -6,7 +6,7 @@
 /*   By: ayennaci <ayennaci@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 19:18:27 by ayennaci          #+#    #+#             */
-/*   Updated: 2026/12/16 18:40:54 by ayennaci         ###   ########.fr       */
+/*   Updated: 2026/12/17 22:30:32 by ayennaci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,5 +79,5 @@ t_parsed	*parse(int argc, char **argv)
 		return (clear(output, arg_status));
 	if (!output->mode)
 		output->mode = adaptive;
-	return (output);
+	return (free(arg_status), output);
 }

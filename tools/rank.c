@@ -8,7 +8,7 @@ void fill(t_parsed *data)
 	j = 0;
 	while (j < data->stack_a->capacity)
 	{
-		data->stack_a->stack[j] = data->stack_b->stack[j] - 1;
+		data->stack_a->stack[j] = data->stack_b->stack[j] ;
 		data->stack_b->stack[j] = 0;
 		j++;
 	}

@@ -26,6 +26,6 @@ void	apply_bnech(t_parsed *data, t_bench *bench)
 		+ bench->ra
 		+ bench->rb + bench->rr + bench->rra + bench->rrb
 		+ bench->rrr + bench->sa + bench->sb + bench->ss);
-	ft_printf(STDOUT, "[bench] sa: %d sb: %d pa: %d pb: %d\n", bench->sa, bench->sb, bench->pa, bench->pb);
+	ft_printf(STDOUT, "[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n", bench->sa, bench->sb, bench->ss, bench->pa, bench->pb);
 	ft_printf(STDOUT, "[bench] ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d\n", bench->ra, bench->rb, bench->rr, bench->rra, bench->rrb, bench->rrr);
 }

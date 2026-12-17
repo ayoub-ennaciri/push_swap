@@ -6,7 +6,7 @@
 /*   By: ayennaci <ayennaci@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 19:35:47 by ayennaci          #+#    #+#             */
-/*   Updated: 2026/12/15 21:32:55 by ayennaci         ###   ########.fr       */
+/*   Updated: 2026/12/17 18:02:21 by ayennaci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,10 +67,10 @@ t_stack	*alloc_stack(int capacity)
 {
 	t_stack	*stack_a;
 
-	stack_a = malloc(sizeof(t_stack));
+	stack_a = ft_calloc(1, sizeof(t_stack));
 	if (!stack_a)
 		return (NULL);
-	stack_a->stack = malloc(capacity * sizeof(int));
+	stack_a->stack = ft_calloc(1, capacity * sizeof(int));
 	if (!stack_a->stack)
 		return (NULL);
 	stack_a->head = 0;

@@ -7,7 +7,7 @@
 # define STDOUT 1
 # define STDERR 2
 
-
+void 	rank(t_parsed *data);
 void	apply_bnech(t_parsed *data, t_bench *bench);
 void	print(char *str, int loop);
 int		ft_max(int a, int b);

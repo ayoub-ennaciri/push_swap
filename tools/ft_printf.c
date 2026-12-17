@@ -6,7 +6,7 @@
 /*   By: ayennaci <ayennaci@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:17:28 by ayennaci          #+#    #+#             */
-/*   Updated: 2026/12/16 23:42:41 by ayennaci         ###   ########.fr       */
+/*   Updated: 2026/12/17 23:36:33 by ayennaci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,8 @@ static void put_f_nbr(double nbr, int fd)
 	putnbr_fd((int)nbr, fd);
 	write(fd, ".", 1);
 	nbr -= (int)nbr;
-	putnbr_fd((nbr * 10), fd);
+	if (nbr < 0.1)
+		putnbr_fd(0, fd);
 	putnbr_fd((nbr * 100), fd);
 }
 

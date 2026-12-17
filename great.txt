@@ -1,0 +1,5 @@
+[bench] disorder: 24.32%
+[bench] strategy: Medium / O(n√n)
+[bench] total_ops: 2544
+[bench] sa: 21 sb: 16 ss: 4 pa: 100 pb: 100
+[bench] ra: 25 rb: 1993 rr: 89 rra: 0 rrb: 196 rrr: 0

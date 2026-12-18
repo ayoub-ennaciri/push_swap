@@ -16,7 +16,7 @@ float disorder(t_stack *a)
 		while (j < a->size)
 		{
 			total_pairs++;
-			if (a->stack[i] > a->stack[j])
+			if (a->stack[add_head_idx(a, i)] > a->stack[add_head_idx(a, j)])
 				mistakes++;
 			j++;
 		}

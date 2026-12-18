@@ -13,7 +13,7 @@ void	apply_bnech(t_parsed *data, t_bench *bench)
 		ft_printf(STDERR, "[bench] strategy: %s", "Complex / O(n log n)\n");
 	else
 	{
-		ft_printf(STDERR, "[bench] strategy: %s", "Adaptive /");
+		ft_printf(STDERR, "[bench] strategy: %s", "Adaptive / ");
 		if (dis < 0.2)
 			ft_printf(STDERR, "O(n²)\n");
 		else if (dis >= 0.2 && dis < 0.5)

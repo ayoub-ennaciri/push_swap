@@ -44,8 +44,11 @@ void pa(t_parsed *data, t_bench *bench)
 	data->stack_b->head = (data->stack_b->head + 1) % data->stack_b->capacity;
 	data->stack_a->size++;
 	data->stack_b->size--;
-	ft_printf(STDOUT, "pa\n");
-	bench->pa++;
+	if (bench)
+	{
+		ft_printf(STDOUT, "pa\n");
+		bench->pa++;
+	}
 }
 
 void pb(t_parsed *data, t_bench *bench)
@@ -57,6 +60,9 @@ void pb(t_parsed *data, t_bench *bench)
 	data->stack_a->head = (data->stack_a->head + 1) % data->stack_a->capacity;
 	data->stack_b->size++;
 	data->stack_a->size--;
-	ft_printf(STDOUT, "pb\n");
-	bench->pb++;
+	if (bench)
+	{
+		ft_printf(STDOUT, "pb\n");
+		bench->pb++;
+	}
 }
